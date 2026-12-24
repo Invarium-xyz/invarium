@@ -1,0 +1,29 @@
+name: New invariant
+description: Propose a rule that a token, escrow or vesting contract must always keep.
+labels: ["enhancement", "invariant"]
+body:
+  - type: dropdown
+    id: pattern
+    attributes:
+      label: Pattern
+      options:
+        - SEP-41 token
+        - Escrow
+        - Vesting
+        - Other (explain below)
+    validations:
+      required: true
+  - type: textarea
+    id: rule
+    attributes:
+      label: The rule
+      description: State it in one sentence, e.g. "an expired allowance can never be spent".
+    validations:
+      required: true
+  - type: textarea
+    id: bug
+    attributes:
+      label: The bug it catches
+      description: Describe a broken contract this rule would catch. A real incident or audit finding is ideal.
+    validations:
+      required: true
