@@ -989,6 +989,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "invarium-sep41"
+version = "0.0.1"
+dependencies = [
+ "invarium",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "itertools"
 version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
