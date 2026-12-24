@@ -13,3 +13,7 @@ categories = ["development-tools::testing"]
 [dependencies]
 invarium = { workspace = true }
 soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[dev-dependencies]
+invarium-example-token = { path = "../../examples/token" }
+invarium-broken-extra-credit-token = { path = "../../examples/broken/extra-credit-token" }
