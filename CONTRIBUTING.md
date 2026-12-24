@@ -11,7 +11,7 @@ Thanks for helping. Invarium is a shared safety net for Soroban contracts, so ev
 ## Setting up
 
 ```sh
-rustup target add wasm32v1-none   # only needed to build contracts to Wasm
+rustup target add wasm32v1-none   # only needed to build contracts to Wasm, with `stellar contract build`
 cargo test
 ```
 

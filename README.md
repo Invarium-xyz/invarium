@@ -59,14 +59,14 @@ crates/
   invarium/          core: Invariant trait, Scenario driver, named actors, reports
 examples/
   token/             small SEP-41 token used as a known-good target
-.github/workflows/   CI: fmt, clippy, tests, and a Soroban Wasm build
+.github/workflows/   CI: fmt, clippy and tests
 ```
 
 Planned: `crates/invarium-sep41`, `crates/invarium-escrow`, `crates/invarium-vesting`, `examples/broken/` (deliberately buggy contracts that each invariant must catch), `fuzz/` and `docs/`.
 
 ## Getting started
 
-You need Rust (stable) and, for building contracts to Wasm, the `wasm32v1-none` target.
+You need Rust (stable). Building the example contracts to Wasm needs the Stellar CLI (`stellar contract build`), v30 or later.
 
 ```sh
 git clone https://github.com/invarium-rs/invarium
