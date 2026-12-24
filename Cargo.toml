@@ -4,6 +4,7 @@ members = [
     "crates/invarium",
     "crates/invarium-sep41",
     "examples/token",
+    "examples/broken/extra-credit-token",
 ]
 
 [workspace.package]
