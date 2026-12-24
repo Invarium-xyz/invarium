@@ -4,7 +4,7 @@
 
 Invarium gives you property suites for the contract patterns everyone writes on Stellar: SEP-41 tokens, escrow and vesting. Point a suite at your contract, run `cargo test`, and Invarium drives it through random sequences of actions, checking after every step that money is conserved, permissions hold and failed calls leave state untouched.
 
-> **Status: early development.** The core driver and the example token are in place. The SEP-41 suite is next; escrow and vesting follow. See [Roadmap](#roadmap). APIs will change before 0.1.
+> **Status: early development.** The core driver and the first SEP-41 invariants work today. Allowance checks and random sequences are next; escrow and vesting follow. See [Roadmap](#roadmap). APIs will change before 0.1.
 
 ## Why
 
@@ -57,12 +57,14 @@ invariant broken: [balance-matches] balance does not match the model (expected 6
 ```text
 crates/
   invarium/          core: Invariant trait, Scenario driver, named actors, reports
+  invarium-sep41/    SEP-41 suite: actions, model of a correct token, invariants
 examples/
   token/             small SEP-41 token used as a known-good target
-.github/workflows/   CI: fmt, clippy and tests
+  broken/            deliberately buggy contracts that each invariant must catch
+.github/             CI (fmt, clippy, tests), issue forms, PR template
 ```
 
-Planned: `crates/invarium-sep41`, `crates/invarium-escrow`, `crates/invarium-vesting`, `examples/broken/` (deliberately buggy contracts that each invariant must catch), `fuzz/` and `docs/`.
+Planned: `crates/invarium-escrow`, `crates/invarium-vesting`, `fuzz/` and `docs/`.
 
 ## Getting started
 
@@ -74,30 +76,52 @@ cd invarium
 cargo test
 ```
 
-Using Invarium on your own contract will look like this once the SEP-41 suite lands (design, not yet published):
+### Check your own token
 
-```toml
-[dev-dependencies]
-invarium-sep41 = "0.1"
-```
+Tell Invarium how to deploy and mint your token (SEP-41 doesn't cover those two steps), then run a sequence of actions:
 
 ```rust
-#[test]
-fn my_token_holds_sep41_invariants() {
-    invarium_sep41::check(|env| {
+use invarium_sep41::{Action, Sep41, Sep41Target};
+
+struct Mine;
+
+impl Sep41Target for Mine {
+    fn deploy(env: &Env) -> Address {
         let admin = Address::generate(env);
         env.register(MyToken, (admin, 7u32))
-    })
-    .cases(2_000)
-    .run();
+    }
+
+    fn mint(env: &Env, token: &Address, to: &Address, amount: i128) -> Result<(), String> {
+        MyTokenClient::new(env, token)
+            .try_mint(to, &amount)
+            .map(|_| ())
+            .map_err(|e| format!("{e:?}"))
+    }
+}
+
+#[test]
+fn my_token_keeps_sep41_invariants() {
+    use Action::*;
+    invarium::run::<Sep41<Mine>>(&[
+        Mint { to: 0, amount: 1_000 },
+        Transfer { from: 0, to: 1, amount: 300 },
+        Approve { from: 0, spender: 2, amount: 100, live_for: 10 },
+        TransferFrom { spender: 2, from: 0, to: 3, amount: 60 },
+        AdvanceLedger(11),
+        TransferFrom { spender: 2, from: 0, to: 3, amount: 1 },
+    ])
+    .unwrap_or_else(|failure| panic!("{failure}"));
 }
 ```
+
+Accounts are numbered 0 to 3 and show up in reports as alice, bob, carol and dave. Random sequences, so you don't have to write them by hand, are next on the roadmap. Invarium isn't on crates.io yet, so depend on it by git path for now.
 
 ## Roadmap
 
 - [x] Core driver, invariant trait, failure report
 - [x] Example SEP-41 token with unit tests
-- [ ] SEP-41 suite: supply conservation, allowance accounting and expiry, failed calls change nothing, burn
+- [x] SEP-41 suite: supply conservation and per-account balances, proven against a deliberately broken token
+- [ ] SEP-41 suite: allowance accounting and expiry, failed calls change nothing, burn
 - [ ] proptest runner with shrinking
 - [ ] Escrow adapter and invariants
 - [ ] Vesting adapter and invariants
@@ -106,7 +130,7 @@ fn my_token_holds_sep41_invariants() {
 
 ## Contributing
 
-Contributions are welcome, including through the Stellar Wave program on Drips. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled `good first issue` or `Stellar Wave`.
+Contributions are welcome, including through the Stellar Wave program on Drips. Start with [CONTRIBUTING.md](CONTRIBUTING.md), then pick an issue labelled `good first issue` or `Stellar Wave`. Please follow the [code of conduct](CODE_OF_CONDUCT.md), and report security issues privately as [SECURITY.md](SECURITY.md) describes.
 
 ## Prior art
 
