@@ -1,0 +1,17 @@
+[package]
+name = "invarium-example-token"
+description = "A small SEP-41 token used as a known-good target for Invarium's suites"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
