@@ -1,0 +1,6 @@
+/target
+**/*.rs.bk
+fuzz/artifacts
+fuzz/corpus
+fuzz/coverage
+test_snapshots/
