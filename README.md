@@ -69,7 +69,7 @@ Planned: `crates/invarium-sep41`, `crates/invarium-escrow`, `crates/invarium-ves
 You need Rust (stable). Building the example contracts to Wasm needs the Stellar CLI (`stellar contract build`), v30 or later.
 
 ```sh
-git clone https://github.com/invarium-rs/invarium
+git clone https://github.com/Invarium-xyz/invarium
 cd invarium
 cargo test
 ```

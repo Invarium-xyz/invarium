@@ -9,7 +9,7 @@ members = [
 version = "0.0.1"
 edition = "2021"
 license = "MIT OR Apache-2.0"
-repository = "https://github.com/invarium-rs/invarium"
+repository = "https://github.com/Invarium-xyz/invarium"
 rust-version = "1.84"
 
 [workspace.dependencies]
