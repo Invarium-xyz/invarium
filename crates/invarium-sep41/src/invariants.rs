@@ -7,7 +7,11 @@ use crate::Model;
 
 /// Every invariant in the suite, in the order they are checked.
 pub fn all() -> Vec<Box<dyn Invariant<Model>>> {
-    vec![Box::new(SupplyConserved), Box::new(BalancesMatch)]
+    vec![
+        Box::new(SupplyConserved),
+        Box::new(BalancesMatch),
+        Box::new(AllowancesMatch),
+    ]
 }
 
 /// The balances of all accounts add up to everything minted minus
@@ -55,6 +59,47 @@ impl Invariant<Model> for BalancesMatch {
                     format!("{who}'s balance does not match the model"),
                 )
                 .values(expected, actual));
+            }
+        }
+        Ok(())
+    }
+}
+
+/// Every allowance reads as a correct token would report it: set by
+/// `approve` (which replaces, never adds), lowered by exactly the amount
+/// `transfer_from` and `burn_from` spend, and zero once it has expired.
+pub struct AllowancesMatch;
+
+impl Invariant<Model> for AllowancesMatch {
+    fn name(&self) -> &'static str {
+        "allowances-match"
+    }
+
+    fn check(&self, env: &Env, model: &Model) -> Result<(), Violation> {
+        let client = TokenClient::new(env, &model.token);
+        let n = model.actors.len();
+        for from in 0..n {
+            for spender in 0..n {
+                let expected = model.allowance(from, spender);
+                let actual = client.allowance(
+                    model.actors.get(from as u8),
+                    model.actors.get(spender as u8),
+                );
+                if actual != expected {
+                    let (f, s) = (
+                        model.actors.name(from as u8),
+                        model.actors.name(spender as u8),
+                    );
+                    return Err(Violation::new(
+                        self.name(),
+                        format!(
+                            "{s}'s allowance on {f}'s balance does not match the model \
+                             (ledger {})",
+                            model.ledger
+                        ),
+                    )
+                    .values(expected, actual));
+                }
             }
         }
         Ok(())
