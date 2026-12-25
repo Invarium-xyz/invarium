@@ -14,10 +14,12 @@
 mod actors;
 mod driver;
 mod invariant;
+pub mod random;
 
 pub use actors::Actors;
 pub use driver::{run, Failure, Outcome, Scenario, Step, Trace};
 pub use invariant::{Invariant, Violation};
+pub use random::{explore, shrink, Counterexample, Rng};
 
 /// Re-exported so pattern crates and users agree on one SDK version.
 pub use soroban_sdk;

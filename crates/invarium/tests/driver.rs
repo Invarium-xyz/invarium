@@ -154,3 +154,52 @@ fn failure_report_lists_numbered_steps() {
         "{report}"
     );
 }
+
+#[test]
+fn explore_finds_and_shrinks_the_bug() {
+    use invarium::{explore, Rng};
+    let gen = |rng: &mut Rng| {
+        if rng.chance(50) {
+            Action::Deposit(rng.below(20) as u32)
+        } else {
+            Action::Withdraw(rng.below(40) as u32)
+        }
+    };
+    let cx = explore::<Buggy, _>(7, 200, 30, gen).expect_err("random runs should find the bug");
+    assert_eq!(cx.failure.violation.invariant, "balance-matches");
+    // The smallest failing sequence is one withdraw larger than the balance.
+    assert_eq!(cx.actions.len(), 1, "{:?}", cx.actions);
+    assert!(matches!(cx.actions[0], Action::Withdraw(n) if n > 0));
+}
+
+#[test]
+fn explore_passes_a_correct_contract() {
+    use invarium::{explore, Rng};
+    let gen = |rng: &mut Rng| {
+        if rng.chance(50) {
+            Action::Deposit(rng.below(20) as u32)
+        } else {
+            Action::Withdraw(rng.below(40) as u32)
+        }
+    };
+    assert!(explore::<Good, _>(7, 200, 30, gen).is_ok());
+}
+
+#[test]
+fn rng_is_deterministic() {
+    use invarium::Rng;
+    let a: Vec<u64> = {
+        let mut r = Rng::new(42);
+        (0..5).map(|_| r.next_u64()).collect()
+    };
+    let b: Vec<u64> = {
+        let mut r = Rng::new(42);
+        (0..5).map(|_| r.next_u64()).collect()
+    };
+    assert_eq!(a, b);
+    let mut r = Rng::new(1);
+    for _ in 0..1000 {
+        let v = r.range_i128(-10, 10);
+        assert!((-10..=10).contains(&v));
+    }
+}
