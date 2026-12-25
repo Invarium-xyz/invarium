@@ -25,10 +25,12 @@
 #![forbid(unsafe_code)]
 
 mod action;
+mod check;
 pub mod invariants;
 mod model;
 mod scenario;
 
 pub use action::Action;
+pub use check::{check, random_action, Check, DEFAULT_SEED};
 pub use model::{Allowance, Model};
 pub use scenario::{Sep41, Sep41Target, ACTORS};
