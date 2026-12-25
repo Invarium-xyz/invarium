@@ -2,62 +2,10 @@
 //! token (must fail).
 
 use invarium::{run, Outcome};
-use invarium_sep41::{Action, Sep41, Sep41Target};
-use soroban_sdk::{testutils::Address as _, Address, Env, String};
+use invarium_sep41::{Action, Sep41};
 
-use invarium_broken_extra_credit_token::{ExtraCreditToken, ExtraCreditTokenClient};
-use invarium_example_token::{Token, TokenClient};
-
-fn ctor_args(env: &Env, admin: Address) -> (Address, u32, String, String) {
-    (
-        admin,
-        7u32,
-        String::from_str(env, "Test"),
-        String::from_str(env, "TST"),
-    )
-}
-
-struct Example;
-
-impl Sep41Target for Example {
-    fn deploy(env: &Env) -> Address {
-        let admin = Address::generate(env);
-        env.register(Token, ctor_args(env, admin))
-    }
-
-    fn mint(
-        env: &Env,
-        token: &Address,
-        to: &Address,
-        amount: i128,
-    ) -> Result<(), std::string::String> {
-        TokenClient::new(env, token)
-            .try_mint(to, &amount)
-            .map(|_| ())
-            .map_err(|e| format!("{e:?}"))
-    }
-}
-
-struct ExtraCredit;
-
-impl Sep41Target for ExtraCredit {
-    fn deploy(env: &Env) -> Address {
-        let admin = Address::generate(env);
-        env.register(ExtraCreditToken, ctor_args(env, admin))
-    }
-
-    fn mint(
-        env: &Env,
-        token: &Address,
-        to: &Address,
-        amount: i128,
-    ) -> Result<(), std::string::String> {
-        ExtraCreditTokenClient::new(env, token)
-            .try_mint(to, &amount)
-            .map(|_| ())
-            .map_err(|e| format!("{e:?}"))
-    }
-}
+mod common;
+use common::{Example, ExtraCredit};
 
 /// A sequence that touches every action, including rejected calls,
 /// self-transfers, expiry and a past-dated approve.

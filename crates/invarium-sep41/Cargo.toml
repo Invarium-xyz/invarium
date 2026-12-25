@@ -17,3 +17,5 @@ soroban-sdk = { workspace = true, features = ["testutils"] }
 [dev-dependencies]
 invarium-example-token = { path = "../../examples/token" }
 invarium-broken-extra-credit-token = { path = "../../examples/broken/extra-credit-token" }
+invarium-broken-no-expiry-token = { path = "../../examples/broken/no-expiry-token" }
+invarium-broken-additive-approve-token = { path = "../../examples/broken/additive-approve-token" }
