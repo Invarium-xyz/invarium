@@ -4,7 +4,7 @@
 
 Invarium gives you property suites for the contract patterns everyone writes on Stellar: SEP-41 tokens, escrow and vesting. Point a suite at your contract, run `cargo test`, and Invarium drives it through random sequences of actions, checking after every step that money is conserved, permissions hold and failed calls leave state untouched.
 
-> **Status: early development.** The core driver and the first SEP-41 invariants work today. Allowance checks and random sequences are next; escrow and vesting follow. See [Roadmap](#roadmap). APIs will change before 0.1.
+> **Status: early development.** The SEP-41 suite works today: supply, balance and allowance invariants, checked over random action sequences with shrinking. Escrow and vesting are next. See [Roadmap](#roadmap). APIs will change before 0.1.
 
 ## Why
 
@@ -60,7 +60,7 @@ crates/
   invarium-sep41/    SEP-41 suite: actions, model of a correct token, invariants
 examples/
   token/             small SEP-41 token used as a known-good target
-  broken/            deliberately buggy contracts that each invariant must catch
+  broken/            deliberately buggy tokens (extra credit, no expiry, additive approve)
 .github/             CI (fmt, clippy, tests), issue forms, PR template
 ```
 
@@ -78,10 +78,10 @@ cargo test
 
 ### Check your own token
 
-Tell Invarium how to deploy and mint your token (SEP-41 doesn't cover those two steps), then run a sequence of actions:
+Tell Invarium how to deploy and mint your token (SEP-41 doesn't cover those two steps), then let it run random sequences:
 
 ```rust
-use invarium_sep41::{Action, Sep41, Sep41Target};
+use invarium_sep41::{check, Sep41Target};
 
 struct Mine;
 
@@ -101,28 +101,32 @@ impl Sep41Target for Mine {
 
 #[test]
 fn my_token_keeps_sep41_invariants() {
-    use Action::*;
-    invarium::run::<Sep41<Mine>>(&[
-        Mint { to: 0, amount: 1_000 },
-        Transfer { from: 0, to: 1, amount: 300 },
-        Approve { from: 0, spender: 2, amount: 100, live_for: 10 },
-        TransferFrom { spender: 2, from: 0, to: 3, amount: 60 },
-        AdvanceLedger(11),
-        TransferFrom { spender: 2, from: 0, to: 3, amount: 1 },
-    ])
-    .unwrap_or_else(|failure| panic!("{failure}"));
+    check::<Mine>().cases(256).steps(32).run();
 }
 ```
 
-Accounts are numbered 0 to 3 and show up in reports as alice, bob, carol and dave. Random sequences, so you don't have to write them by hand, are next on the roadmap. Invarium isn't on crates.io yet, so depend on it by git path for now.
+Each case is a fresh environment with four accounts (alice, bob, carol and dave) and up to 32 random mints, transfers, approvals, spends, burns and ledger advances. On the first broken rule, Invarium removes every step it can while the rule still breaks, and prints what's left:
+
+```text
+invariant broken: [allowances-match] alice's allowance on bob's balance does not match the model (ledger 18) (expected 371, got 0)
+    1. bob approves alice for 371, live for 19 ledgers
+    2. advance the ledger by 6
+    3. advance the ledger by 12
+found in case 0 (replay with INVARIUM_SEED=1), shrunk to 3 step(s)
+```
+
+That report is a real one: it's how Invarium found a bug in its own example token, where allowances lost their storage before they expired. Runs are repeatable by default; set `INVARIUM_SEED` to try other sequences, or call `invarium::run::<Sep41<Mine>>(&[...])` with a fixed list of actions.
+
+Invarium isn't on crates.io yet, so depend on it by git path for now.
 
 ## Roadmap
 
 - [x] Core driver, invariant trait, failure report
 - [x] Example SEP-41 token with unit tests
 - [x] SEP-41 suite: supply conservation and per-account balances, proven against a deliberately broken token
-- [ ] SEP-41 suite: allowance accounting and expiry, failed calls change nothing, burn
-- [ ] proptest runner with shrinking
+- [x] SEP-41 suite: allowance accounting and expiry
+- [ ] SEP-41 suite: failed calls change nothing, burn-specific checks
+- [x] Random sequences with shrinking and replayable seeds
 - [ ] Escrow adapter and invariants
 - [ ] Vesting adapter and invariants
 - [ ] cargo-fuzz templates sharing the same actions
