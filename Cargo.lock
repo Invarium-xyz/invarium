@@ -982,7 +982,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "invarium-broken-additive-approve-token"
+version = "0.0.1"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "invarium-broken-extra-credit-token"
+version = "0.0.1"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "invarium-broken-no-expiry-token"
 version = "0.0.1"
 dependencies = [
  "soroban-sdk",
@@ -1000,7 +1014,9 @@ name = "invarium-sep41"
 version = "0.0.1"
 dependencies = [
  "invarium",
+ "invarium-broken-additive-approve-token",
  "invarium-broken-extra-credit-token",
+ "invarium-broken-no-expiry-token",
  "invarium-example-token",
  "soroban-sdk",
 ]

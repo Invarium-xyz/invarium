@@ -1,0 +1,17 @@
+[package]
+name = "invarium-broken-no-expiry-token"
+description = "Deliberately broken SEP-41 token: allowances never expire"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
