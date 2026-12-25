@@ -156,3 +156,16 @@ fn only_admin_can_mint() {
     // No auths mocked: the admin's signature is missing.
     assert!(client.try_mint(&alice, &1).is_err());
 }
+
+#[test]
+fn long_allowance_survives_past_the_minimum_temporary_ttl() {
+    // Regression: found by Invarium's random check. The allowance used to
+    // keep the minimum temporary-storage TTL and disappear early.
+    let s = setup();
+    s.admin.mint(&s.alice, &1_000);
+    s.token.approve(&s.alice, &s.bob, &371, &100);
+    s.env.ledger().set_sequence_number(90);
+    assert_eq!(s.token.allowance(&s.alice, &s.bob), 371);
+    s.token.transfer_from(&s.bob, &s.alice, &s.carol, &371);
+    assert_eq!(s.token.balance(&s.carol), 371);
+}

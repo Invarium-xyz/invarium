@@ -222,9 +222,13 @@ fn write_allowance(
         },
     );
     if amount > 0 {
+        // extend_ttl only acts when the TTL is below the threshold, so the
+        // threshold must be the full lifetime too, or the entry keeps the
+        // network's minimum TTL and vanishes before live_until_ledger.
+        let live_for = live_until_ledger - current;
         env.storage()
             .temporary()
-            .extend_ttl(&key, 0, live_until_ledger - current);
+            .extend_ttl(&key, live_for, live_for);
     }
 }
 
