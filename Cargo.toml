@@ -4,6 +4,7 @@ members = [
     "crates/invarium",
     "crates/invarium-sep41",
     "examples/token",
+    "examples/escrow",
     "examples/broken/extra-credit-token",
     "examples/broken/no-expiry-token",
     "examples/broken/additive-approve-token",
