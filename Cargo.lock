@@ -1010,6 +1010,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "invarium-broken-round-up-vesting"
+version = "0.0.1"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "invarium-escrow"
 version = "0.0.1"
 dependencies = [
@@ -1057,6 +1064,7 @@ name = "invarium-vesting"
 version = "0.0.1"
 dependencies = [
  "invarium",
+ "invarium-broken-round-up-vesting",
  "invarium-example-vesting",
  "soroban-sdk",
 ]

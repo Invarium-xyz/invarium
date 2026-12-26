@@ -12,6 +12,7 @@ members = [
     "examples/broken/no-expiry-token",
     "examples/broken/additive-approve-token",
     "examples/broken/double-release-escrow",
+    "examples/broken/round-up-vesting",
 ]
 
 [workspace.package]
