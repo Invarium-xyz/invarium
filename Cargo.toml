@@ -4,6 +4,7 @@ members = [
     "crates/invarium",
     "crates/invarium-sep41",
     "crates/invarium-escrow",
+    "crates/invarium-vesting",
     "examples/token",
     "examples/escrow",
     "examples/vesting",

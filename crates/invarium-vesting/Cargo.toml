@@ -1,0 +1,18 @@
+[package]
+name = "invarium-vesting"
+description = "Invarium suite for vesting contracts: claims never exceed what has vested"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["soroban", "stellar", "vesting", "testing", "invariants"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+invarium = { workspace = true }
+soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[dev-dependencies]
+invarium-example-vesting = { path = "../../examples/vesting" }
