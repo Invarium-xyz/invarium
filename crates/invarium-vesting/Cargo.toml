@@ -16,3 +16,4 @@ soroban-sdk = { workspace = true, features = ["testutils"] }
 
 [dev-dependencies]
 invarium-example-vesting = { path = "../../examples/vesting" }
+invarium-broken-round-up-vesting = { path = "../../examples/broken/round-up-vesting" }
