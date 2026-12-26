@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/invarium",
     "crates/invarium-sep41",
+    "crates/invarium-escrow",
     "examples/token",
     "examples/escrow",
     "examples/broken/extra-credit-token",

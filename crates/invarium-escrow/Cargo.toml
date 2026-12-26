@@ -1,0 +1,18 @@
+[package]
+name = "invarium-escrow"
+description = "Invarium suite for escrow contracts: money in equals money out plus money held"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+readme = "../../README.md"
+keywords = ["soroban", "stellar", "escrow", "testing", "invariants"]
+categories = ["development-tools::testing"]
+
+[dependencies]
+invarium = { workspace = true }
+soroban-sdk = { workspace = true, features = ["testutils"] }
+
+[dev-dependencies]
+invarium-example-escrow = { path = "../../examples/escrow" }

@@ -1003,6 +1003,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "invarium-escrow"
+version = "0.0.1"
+dependencies = [
+ "invarium",
+ "invarium-example-escrow",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "invarium-example-escrow"
 version = "0.0.1"
 dependencies = [
