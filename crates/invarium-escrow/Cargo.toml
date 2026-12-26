@@ -16,3 +16,4 @@ soroban-sdk = { workspace = true, features = ["testutils"] }
 
 [dev-dependencies]
 invarium-example-escrow = { path = "../../examples/escrow" }
+invarium-broken-double-release-escrow = { path = "../../examples/broken/double-release-escrow" }
