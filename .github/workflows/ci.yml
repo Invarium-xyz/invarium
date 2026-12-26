@@ -36,3 +36,13 @@ jobs:
       - uses: stellar/stellar-cli@v30.1.0
       - name: Build example contracts to Wasm
         run: stellar contract build
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "latest"
+      - name: Build the docs site
+        run: mdbook build docs
