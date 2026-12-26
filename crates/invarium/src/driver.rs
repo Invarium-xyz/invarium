@@ -1,5 +1,5 @@
 use core::fmt;
-use soroban_sdk::Env;
+use soroban_sdk::{testutils::EnvTestConfig, Env};
 
 use crate::{Invariant, Violation};
 
@@ -68,7 +68,11 @@ pub struct Failure {
 /// The environment mocks all auths, so the sequence explores accounting, not
 /// signatures. Authorization rules get their own invariants.
 pub fn run<S: Scenario>(actions: &[S::Action]) -> Result<Trace, Failure> {
-    let env = Env::default();
+    // Random runs create thousands of environments; writing a ledger
+    // snapshot file for each one would dominate the run time.
+    let env = Env::new_with_config(EnvTestConfig {
+        capture_snapshot_at_drop: false,
+    });
     env.mock_all_auths();
 
     let mut scenario = S::setup(&env);
