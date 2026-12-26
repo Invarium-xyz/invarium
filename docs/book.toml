@@ -1,0 +1,10 @@
+[book]
+title = "Invarium"
+description = "Ready-made invariant tests and fuzz harnesses for Soroban contracts"
+authors = ["The Invarium contributors"]
+language = "en"
+src = "src"
+
+[output.html]
+git-repository-url = "https://github.com/Invarium-xyz/invarium"
+edit-url-template = "https://github.com/Invarium-xyz/invarium/edit/main/docs/{path}"
