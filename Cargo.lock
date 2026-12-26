@@ -989,6 +989,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "invarium-broken-double-release-escrow"
+version = "0.0.1"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
 name = "invarium-broken-extra-credit-token"
 version = "0.0.1"
 dependencies = [
@@ -1007,6 +1014,7 @@ name = "invarium-escrow"
 version = "0.0.1"
 dependencies = [
  "invarium",
+ "invarium-broken-double-release-escrow",
  "invarium-example-escrow",
  "soroban-sdk",
 ]

@@ -9,6 +9,7 @@ members = [
     "examples/broken/extra-credit-token",
     "examples/broken/no-expiry-token",
     "examples/broken/additive-approve-token",
+    "examples/broken/double-release-escrow",
 ]
 
 [workspace.package]

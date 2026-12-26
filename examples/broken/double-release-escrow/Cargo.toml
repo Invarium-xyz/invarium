@@ -1,0 +1,17 @@
+[package]
+name = "invarium-broken-double-release-escrow"
+description = "Deliberately broken escrow: a deal can be released twice"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
