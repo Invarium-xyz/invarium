@@ -4,7 +4,7 @@
 
 Invarium gives you property suites for the contract patterns everyone writes on Stellar: SEP-41 tokens, escrow and vesting. Point a suite at your contract, run `cargo test`, and Invarium drives it through random sequences of actions, checking after every step that money is conserved, permissions hold and failed calls leave state untouched.
 
-> **Status: early development.** The SEP-41 suite works today: supply, balance and allowance invariants, checked over random action sequences with shrinking. Escrow and vesting are next. See [Roadmap](#roadmap). APIs will change before 0.1.
+> **Status: early development.** The SEP-41, escrow and vesting suites work today, each checked over random action sequences with shrinking and proven against deliberately broken contracts. See [Roadmap](#roadmap). APIs will change before 0.1.
 
 ## Why
 
@@ -56,19 +56,22 @@ invariant broken: [balance-matches] balance does not match the model (expected 6
 
 ```text
 crates/
-  invarium/          core: Invariant trait, Scenario driver, named actors, reports
-  invarium-sep41/    SEP-41 suite: actions, model of a correct token, invariants
+  invarium/          core: Invariant trait, Scenario driver, random runs, shrinking
+  invarium-sep41/    SEP-41 tokens: supply, balances, allowances and expiry
+  invarium-escrow/   escrow: money held equals deposits minus payouts; one payout per deal
+  invarium-vesting/  vesting: claims never exceed what has vested
 examples/
-  token/             small SEP-41 token used as a known-good target
-  broken/            deliberately buggy tokens (extra credit, no expiry, additive approve)
-.github/             CI (fmt, clippy, tests), issue forms, PR template
+  token/ escrow/ vesting/   small known-good contracts each suite must pass
+  broken/            deliberately buggy contracts each suite must catch
+docs/                docs site (mdBook)
+.github/             CI (fmt, clippy, tests, Wasm build, docs), issue forms, PR template
 ```
 
-Planned: `crates/invarium-escrow`, `crates/invarium-vesting`, `fuzz/` and `docs/`.
+Planned: `fuzz/` with cargo-fuzz targets that share the same actions.
 
 ## Getting started
 
-You need Rust (stable). Building the example contracts to Wasm needs the Stellar CLI (`stellar contract build`), v30 or later.
+You need Rust (stable). Building the example contracts to Wasm needs the Stellar CLI (`stellar contract build`), v30 or later. The docs site builds with `mdbook build docs`.
 
 ```sh
 git clone https://github.com/Invarium-xyz/invarium
@@ -127,8 +130,8 @@ Invarium isn't on crates.io yet, so depend on it by git path for now.
 - [x] SEP-41 suite: allowance accounting and expiry
 - [ ] SEP-41 suite: failed calls change nothing, burn-specific checks
 - [x] Random sequences with shrinking and replayable seeds
-- [ ] Escrow adapter and invariants
-- [ ] Vesting adapter and invariants
+- [x] Escrow adapter and invariants (conservation, payouts)
+- [x] Vesting adapter and invariants (claimed within vested, conservation)
 - [ ] cargo-fuzz templates sharing the same actions
 - [ ] Guide: adding Invarium to an existing contract
 
