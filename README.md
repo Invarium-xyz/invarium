@@ -81,6 +81,12 @@ cd invarium
 cargo test
 ```
 
+To see it catch bugs in under a minute:
+
+```sh
+cargo run -p invarium-sep41 --example catch_a_bug
+```
+
 ### Check your own token
 
 Tell Invarium how to deploy and mint your token (SEP-41 doesn't cover those two steps), then let it run random sequences:
