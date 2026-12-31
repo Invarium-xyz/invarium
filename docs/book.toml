@@ -6,5 +6,8 @@ language = "en"
 src = "src"
 
 [output.html]
+# The site is served from /invarium/ on GitHub Pages. Without this, the
+# 404 page loads its styles and links from the domain root and breaks.
+site-url = "/invarium/"
 git-repository-url = "https://github.com/Invarium-xyz/invarium"
 edit-url-template = "https://github.com/Invarium-xyz/invarium/edit/main/docs/{path}"
