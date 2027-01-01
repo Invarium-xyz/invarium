@@ -3,6 +3,7 @@
 [![CI](https://github.com/Invarium-xyz/invarium/actions/workflows/ci.yml/badge.svg)](https://github.com/Invarium-xyz/invarium/actions/workflows/ci.yml)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![soroban-sdk 30](https://img.shields.io/badge/soroban--sdk-30-7d00ff.svg)](https://docs.rs/soroban-sdk)
+[![Docs](https://img.shields.io/badge/docs-invarium--xyz.github.io-0e8a16.svg)](https://invarium-xyz.github.io/invarium/)
 
 **Ready-made invariant tests for Soroban contracts: SEP-41 tokens, escrow and vesting.**
 
@@ -70,7 +71,7 @@ Planned: `fuzz/` with cargo-fuzz targets that share the same actions.
 
 ## Getting started
 
-Full docs live in [`docs/`](docs/src/introduction.md) (build them with `mdbook build docs`).
+Full docs: **https://invarium-xyz.github.io/invarium/** (source in [`docs/`](docs/src/introduction.md); build locally with `mdbook build docs`).
 
 
 You need Rust (stable). Building the example contracts to Wasm needs the Stellar CLI (`stellar contract build`), v30 or later. The docs site builds with `mdbook build docs`.
