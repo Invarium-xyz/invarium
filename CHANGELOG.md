@@ -4,6 +4,14 @@ All notable changes to Invarium are recorded here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- The docs site is published to GitHub Pages at https://invarium-xyz.github.io/invarium/ on every push to `main`, and the README links to it.
+
+### Fixed
+
+- The docs site's 404 page now loads its styles and links correctly under `/invarium/`.
+
 ## [0.1.0] - 2026-12-28
 
 First release. Invarium is not on crates.io yet; depend on it by git.
